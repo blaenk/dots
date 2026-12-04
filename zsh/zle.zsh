@@ -96,6 +96,10 @@ bindkey -M viins "^E" end-of-line
 bindkey -M viins "^H" backward-delete-char  # vi-backward-delete-char
 bindkey -M viins "^U" backward-kill-line    # vi-kill-line
 bindkey -M viins "^?" backward-delete-char  # vi-backward-delete-char
+bindkey -M viins "^_" undo                  # C-/ (terminals send ^_)
+bindkey -M vicmd "^_" undo
+bindkey -M viins "\e^_" redo                # M-C-/ (as Emacs C-M-_ undo-redo)
+bindkey -M vicmd "\e^_" redo
 
 function vi-paste-x-selection () {
   CUTBUFFER=$(eval "cbp")
