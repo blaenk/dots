@@ -23,7 +23,7 @@ export PNPM_HOME="$HOME/Library/pnpm"
 path=(
   ~/bin
 
-  $PNPM_HOME
+  $PNPM_HOME/bin
   ${GOPATH}/bin
   ~/.local/bin
   ~/.cargo/bin
