@@ -24,6 +24,9 @@ export K9S_CONFIG_DIR=~/.config/k9s
 # workaround claude code's random scrollback truncation
 export CLAUDE_CODE_NO_FLICKER=1
 
+# keep claude code in 24-bit color inside tmux instead of downgrading to 256
+export CLAUDE_CODE_TMUX_TRUECOLOR=1
+
 command -v assume > /dev/null 2>&1 && alias assume=". assume"
 
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local
