@@ -34,6 +34,8 @@
 	<true/>
 	<key>Default Bookmark Guid</key>
 	<string>599D1178-A28F-43D9-A434-D182C8B1D6AF</string>
+	<key>EnableAPIServer</key>
+	<true/>
 	<key>EscapeShellCharsWithBackslash</key>
 	<false/>
 	<key>GlobalKeyMap</key>
