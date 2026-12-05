@@ -16,6 +16,10 @@
 
 export ITERM2_SQUELCH_MARK=1
 
+# Point ssh-add, ssh-copy-id etc. at the 1Password SSH agent. ssh itself
+# already uses it via IdentityAgent in ~/.ssh/config.
+export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
 ITERM_INTEGRATION="$DOTSPATH/zsh/iterm.zsh"
 
 if [ ! -f "${ITERM_INTEGRATION}" ]; then
