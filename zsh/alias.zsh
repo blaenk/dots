@@ -34,6 +34,10 @@ alias whichall='type -a'
 
 alias human-readable='numfmt --to=iec --suffix=B'
 
+# Copy like scp, but resumable and incremental: archive mode, verbose,
+# keep partial files and show progress.
+alias rcp='rsync -avP'
+
 if command_exists git; then
   alias g='git'
   alias git='noglob git'
