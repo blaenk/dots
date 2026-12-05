@@ -87,7 +87,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "npx -y ccstatusline@latest",
+    "command": "pnx ccstatusline@latest",
     "padding": 0
   },
   "enabledPlugins": {
