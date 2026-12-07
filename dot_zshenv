@@ -10,7 +10,7 @@
 TRAPUSR1() {
   if [[ -o INTERACTIVE ]]; then
      echo execute a new shell instance 1>&2
-     exec zsh
+     exec zsh -l
   fi
 }
 

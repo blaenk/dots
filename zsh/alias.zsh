@@ -5,7 +5,7 @@
 
 alias ":q"='exit'
 
-alias reload="exec zsh"
+alias reload="exec zsh -l"
 alias reload-all="killall -USR1 -- zsh -zsh"
 
 alias cm='chezmoi'
