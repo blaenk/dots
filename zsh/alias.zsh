@@ -31,6 +31,7 @@ alias sedit='sudoedit'
 
 # Using `type` is much nicer and provides information for various layers.
 alias whichall='type -a'
+alias cual='type -a'
 
 alias human-readable='numfmt --to=iec --suffix=B'
 
