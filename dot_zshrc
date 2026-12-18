@@ -193,7 +193,11 @@ zinit ice wait silent
 zinit light zsh-users/zsh-completions
 
 if [[ -z $CLAUDECODE ]]; then
-  zinit ice pick"init.sh"
+  # nocompletions: enhancd ships no zsh completions, but zinit would link its
+  # fish functions (functions/_enhancd_*.fish) into the completions directory
+  # because their names start with an underscore. When upstream renames one,
+  # the link dangles and compinit complains on every new shell.
+  zinit ice pick"init.sh" nocompletions
   zinit light babarot/enhancd
   source $DOTSPATH/zsh/enhancd.zsh
 fi
