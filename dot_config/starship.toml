@@ -1,28 +1,12 @@
 # Get editor completions based on the config schema
 "$schema" = 'https://starship.rs/config-schema.json'
 
-format = "${custom.iterm_prompt_mark}${custom.lambda}${custom.path}$all${custom.stale}$character${custom.iterm_prompt_end}"
+format = "${custom.iterm_prompt_mark}[λ](blue bold) $directory$all${custom.stale}$character${custom.iterm_prompt_end}"
 
 # Inserts a blank line between shell prompts
 add_newline = true
 
 palette = 'one_dark'
-
-[custom.lambda]
-format = '[λ](blue bold) '
-when = true
-
-# ~/.config/starship.toml
-
-# Add this new custom module
-[custom.path]
-description = "Current path with colored separators"
-style = ""
-shell = "zsh"
-when = 'test "$STARSHIP_SHELL" = "zsh"'
-command = '''
-  local slash="%F{cyan}/%f"; print -Pn "${${PWD/#$HOME/~}//\//$slash}"
-  '''
 
 [custom.iterm_prompt_mark]
 when = '[ "$TERM_PROGRAM" = "iTerm.app" ]'
@@ -43,10 +27,18 @@ when = '[ -f ~/.chezmoi-applied ] && [ "$(stat -f %m ~/.chezmoi-applied)" -gt "$
 shell = ["sh"]
 format = "[($output )](red)"
 
+# The path is the built-in module rather than a custom one because custom
+# modules disappear in directories that can't be listed (e.g. TCC-protected
+# ones on macOS).
 [directory]
-disabled = true
-# truncate_to_repo = false
+format = "$path "
+truncate_to_repo = false
 truncation_length = 100
+
+# Cyan path separators, as raw SGR codes: substitutions are plain text, so
+# starship style strings aren't parsed here.
+[directory.substitutions]
+"/" = "\u001b[36m/\u001b[39m"
 
 [aws]
 symbol = ""
