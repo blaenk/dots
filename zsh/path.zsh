@@ -33,6 +33,7 @@ path=(
 
   ~/.texlive/2018/bin/x86_64-linux
   /Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin
+  /Applications/calibre.app/Contents/MacOS
 
   # /opt/homebrew/opt/coreutils/libexec/gnubin
   # /opt/homebrew/opt/findutils/libexec/gnubin
